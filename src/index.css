@@ -147,7 +147,8 @@ footer { position: relative; display: flex; justify-content: space-between; gap:
 .player { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; margin: auto; overflow: visible; color: var(--paper); font-size: 15px; font-weight: 500; line-height: 1.3; }
 .player::backdrop { background: rgba(20, 4, 6, .92); }
 .player .box { background: var(--ink); margin: 0 auto; }
-.player iframe { display: block; width: 100%; height: 100%; border: 0; }
+.player iframe, .player video { display: block; width: 100%; height: 100%; border: 0; }
+.player video { object-fit: cover; }
 .player .box.tall { height: min(80dvh, 820px); aspect-ratio: 9 / 16; max-width: 92vw; }
 .player .box.wide { width: min(92vw, 1100px); aspect-ratio: 16 / 9; max-height: 78dvh; }
 .player .box.ig { width: min(92vw, 420px); height: min(80dvh, 760px); background: var(--paper); }

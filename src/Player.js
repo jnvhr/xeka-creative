@@ -16,10 +16,13 @@ export default function Player({ index, onClose }) {
   }, [project]);
 
   const onYouTube = project && !!project.yt;
+  const onInstagram = project && !!project.ig;
+  const onVideo = project && !!project.mp4;
+  const isEmbed = onYouTube || onInstagram;
   const src = project && (onYouTube
     ? `https://www.youtube-nocookie.com/embed/${project.yt}?autoplay=1&rel=0&playsinline=1`
-    : `${project.ig}embed/`);
-  const shape = project && (project.ig ? 'ig' : project.vertical ? 'tall' : 'wide');
+    : onInstagram ? `${project.ig}embed/` : null);
+  const shape = project && (onInstagram ? 'ig' : project.vertical ? 'tall' : 'wide');
 
   return (
     <dialog
@@ -31,18 +34,24 @@ export default function Player({ index, onClose }) {
       {project && (
         <>
           <div className={`box ${shape}`}>
-            <iframe
-              src={src}
-              title={project.title}
-              allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-              allowFullScreen
-            />
+            {isEmbed ? (
+              <iframe
+                src={src}
+                title={project.title}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+              />
+            ) : onVideo ? (
+              <video src={project.mp4} poster={project.img} controls playsInline autoPlay />
+            ) : null}
           </div>
           <div className="bar">
             <strong>{project.title}</strong>
-            <a href={project.link} target="_blank" rel="noopener noreferrer">
-              Open on {onYouTube ? 'YouTube' : 'Instagram'} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            {isEmbed && project.link && (
+              <a href={project.link} target="_blank" rel="noopener noreferrer">
+                Open on {onYouTube ? 'YouTube' : 'Instagram'} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
             <button type="button" onClick={onClose} aria-label="Close player"><X size={20} aria-hidden="true" /></button>
           </div>
         </>

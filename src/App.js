@@ -123,7 +123,7 @@ function Work({ onPlay }) {
     <section className="work" id="work" ref={ref}>
       <motion.div className="wh" style={wide && !reduce ? { opacity: recede } : undefined}>
         <h2>The work</h2>
-        <p>Nine edits, pasted up at full size. Pick a poster and it plays right here.</p>
+        <p>Ten edits, pasted up at full size. Pick a poster and it plays right here.</p>
       </motion.div>
       <div className="cols">
         {wall.map((column, n) => (

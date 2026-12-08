@@ -1,7 +1,8 @@
 // All site content lives here. To add an edit, add one entry to `projects`.
 // shape: 'tall' (9:16 short), 'sq' (square thumbnail) or 'wide' (16:9 video).
-// Use `yt` (YouTube video id) or `ig` (Instagram post URL) so the edit can play in place.
+// Use `yt` (YouTube video id), `ig` (Instagram post URL), or `mp4` (local video path) so the edit can play in place.
 
+const pub = process.env.PUBLIC_URL || '';
 const yt = (id, variant) => `https://i.ytimg.com/vi/${id}/${variant}.jpg`;
 
 export const projects = [
@@ -14,10 +15,11 @@ export const projects = [
   { title: 'Wuthering Waves: Saving Pulls', short: 'Saving Pulls', category: 'Gaming content', year: '2025', software: 'DaVinci Resolve Studio', description: 'Gameplay with background music and clean transitions.', yt: 'mjafBBZ97sw', link: 'https://www.youtube.com/watch?v=mjafBBZ97sw', img: yt('mjafBBZ97sw', 'maxresdefault'), shape: 'wide' },
   { title: 'Intro', short: 'Intro', category: 'Gaming content', year: '2025', software: 'DaVinci Resolve Studio', description: 'Gameplay introduction.', yt: '-QKYhcdNLCY', link: 'https://www.youtube.com/watch?v=-QKYhcdNLCY', img: yt('-QKYhcdNLCY', 'maxresdefault'), shape: 'wide' },
   { title: 'Fashion', short: 'Fashion', category: 'Creative edit', year: '2026', software: 'After Effects', description: 'Jenna Ortega, Rouge Dior.', yt: '2iBaMAr69Y4', link: 'https://www.youtube.com/shorts/2iBaMAr69Y4', img: yt('2iBaMAr69Y4', 'oar2'), shape: 'tall', vertical: true },
+  { title: "Don't Be Dumb", short: "Don't Be Dumb", category: 'Creative edit', year: '2026', software: 'After Effects', description: 'Rhythmic cutout duplication and masking synced to the beat.', mp4: `${pub}/videos/dont-be-dumb.mp4`, img: `${pub}/videos/dont-be-dumb.jpg`, shape: 'tall', vertical: true },
 ];
 
 // Index of the newest edit: the hero's "Play latest edit" button opens it.
-export const latest = 8;
+export const latest = 9;
 
 // Billing order is the skill level: the first group is printed largest.
 export const toolkit = [
@@ -30,7 +32,7 @@ export const toolkit = [
 export const techniques = ['Music sync', 'Masking', 'Motion tracking', '2D animation', 'VFX', 'Gaming edits'];
 
 export const stats = [
-  ['9', 'edits on the wall'],
+  ['10', 'edits on the wall'],
   ['5.4K+', 'views'],
   ['2+', 'years editing'],
 ];
@@ -47,10 +49,10 @@ export const contact = {
 // Where things hang on the wall. Positions are in vw so the hero keeps its composition at any width.
 // Hero posters: project, left, top, width (vw), tilt (deg), how far it runs ahead of the scroll (vh), pointer depth (px), twist (deg)
 export const heroPosters = [
-  [8, 55.5, 18.2, 20.8, -2.2, -34, 26, -4],
+  [9, 55.5, 18.2, 20.8, -2.2, -34, 26, -4],
   [2, 80.8, 16.4, 16.4, -3.2, -12, 14, 3],
   [1, 41.4, 41.4, 12.2, 5, -20, 18, 5],
-  [5, 78.3, 41, 14.9, 3, -52, 34, -6],
+  [8, 78.3, 41, 14.9, 3, -52, 34, -6],
 ];
 // Far plane behind the hero: older posters faded into the wall. project, left, top, width (vw), tilt (deg)
 export const heroOlds = [[6, 47, 30, 19, -4], [7, 70, 47, 17, 5], [0, 86, 8, 12, 8], [3, 28, 51, 11, -7]];
@@ -58,7 +60,7 @@ export const heroOlds = [[6, 47, 30, 19, -4], [7, 70, 47, 17, 5], [0, 86, 8, 12,
 export const contactOlds = [[1, 4, 12, 13, -6], [7, 79, 7, 16, 5], [5, 85, 54, 11, -4]];
 // The work wall: three columns of [project, tilt].
 export const wall = [
-  [[0, -2], [4, 3], [7, -1.5]],
-  [[8, 2], [3, -3], [6, 1.5]],
-  [[2, -2.5], [1, 2], [5, -3]],
+  [[9, -2], [0, 2.5], [4, -1.5]],
+  [[8, 2], [3, -3], [5, 2]],
+  [[2, -2.5], [6, 1.5], [1, 2], [7, -1.5]],
 ];

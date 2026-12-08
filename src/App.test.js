@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 import { contact, projects } from './data';
 
@@ -15,4 +15,13 @@ test('every edit has a poster that can be played', () => {
   projects.forEach((project) => {
     expect(screen.getAllByRole('button', { name: `Play ${project.title}` }).length).toBeGreaterThan(0);
   });
+});
+
+test('playing the latest local video edit renders the video player', () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: /play latest edit/i }));
+  const video = document.querySelector('dialog.player video');
+  expect(video).toBeInTheDocument();
+  expect(video).toHaveAttribute('src', '/videos/dont-be-dumb.mp4');
+  expect(video).toHaveAttribute('poster', '/videos/dont-be-dumb.jpg');
 });
