@@ -16,6 +16,7 @@ export const projects = [
   { title: 'Intro', short: 'Intro', category: 'Gaming content', year: '2025', software: 'DaVinci Resolve Studio', description: 'Gameplay introduction.', yt: '-QKYhcdNLCY', link: 'https://www.youtube.com/watch?v=-QKYhcdNLCY', img: yt('-QKYhcdNLCY', 'maxresdefault'), shape: 'wide' },
   { title: 'Fashion', short: 'Fashion', category: 'Creative edit', year: '2026', software: 'After Effects', description: 'Jenna Ortega, Rouge Dior.', yt: '2iBaMAr69Y4', link: 'https://www.youtube.com/shorts/2iBaMAr69Y4', img: yt('2iBaMAr69Y4', 'oar2'), shape: 'tall', vertical: true },
   { title: "Don't Be Dumb", short: "Don't Be Dumb", category: 'Creative edit', year: '2026', software: 'After Effects', description: 'Rhythmic cutout duplication and masking synced to the beat.', mp4: `${pub}/videos/dont-be-dumb.mp4`, img: `${pub}/videos/dont-be-dumb.jpg`, shape: 'tall', vertical: true },
+  { title: 'NUTTEA Earl Grey Nut Cream TVC', short: 'NUTTEA TVC', category: 'AI product TVC', year: '2026', software: 'Google Flow, HyperFrames', mp4: `${pub}/videos/nuttea-earl-grey.mp4`, img: `${pub}/videos/nuttea-earl-grey.jpg`, shape: 'tall', vertical: true },
 ];
 
 // Index of the newest edit: the hero's "Play latest edit" button opens it.
@@ -32,7 +33,7 @@ export const toolkit = [
 export const techniques = ['Music sync', 'Masking', 'Motion tracking', '2D animation', 'VFX', 'Gaming edits'];
 
 export const stats = [
-  ['10', 'edits on the wall'],
+  ['11', 'edits on the wall'],
   ['5.4K+', 'views'],
   ['2+', 'years editing'],
 ];
@@ -61,6 +62,6 @@ export const contactOlds = [[1, 4, 12, 13, -6], [7, 79, 7, 16, 5], [5, 85, 54, 1
 // The work wall: three columns of [project, tilt].
 export const wall = [
   [[9, -2], [0, 2.5], [4, -1.5]],
-  [[8, 2], [3, -3], [5, 2]],
+  [[8, 2], [3, -3], [5, 2], [10, 1.5]],
   [[2, -2.5], [6, 1.5], [1, 2], [7, -1.5]],
 ];
