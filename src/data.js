@@ -22,12 +22,14 @@ export const projects = [
 // Index of the newest edit: the hero's "Play latest edit" button opens it.
 export const latest = 9;
 
-// Billing order is the skill level: the first group is printed largest.
-export const toolkit = [
-  { label: 'Main tool', items: ['After Effects'] },
-  { label: 'In regular use', items: ['DaVinci Resolve Studio', 'Premiere Pro', 'Photoshop'] },
-  { label: 'Building up', items: ['Color grading', 'Motion graphics'] },
-  { label: 'Next up, not offered yet', items: ['TouchDesigner', 'Live2D Cubism', 'Sound design', 'VFX compositing'] },
+// The one tool every new edit is made in, and what gets done in it.
+// Each technique is [name, project]: clicking it plays the edit that shows it.
+export const tool = 'After Effects';
+export const craft = [
+  { label: 'Track', items: [['Motion tracking', 2], ['3D camera text', 4]] },
+  { label: 'Cut out', items: [['Rotoscoping', 2], ['Masking', 0], ['Cutout duplication', 9]] },
+  { label: 'Move', items: [['Puppet animation', 1], ['Speed ramps', 4], ['Morph transitions', 5]] },
+  { label: 'Finish', items: [['CRT effects', 0], ['Color correction', 3]] },
 ];
 
 export const techniques = ['Music sync', 'Masking', 'Motion tracking', '2D animation', 'VFX', 'Gaming edits'];

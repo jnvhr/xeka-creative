@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Facebook, Instagram, Moon, Play, Sun, Youtube } from 'lucide-react';
-import { contact, contactOlds, heroOlds, heroPosters, latest, projects, stats, techniques, toolkit, wall } from './data';
+import { contact, contactOlds, craft, heroOlds, heroPosters, latest, projects, stats, techniques, tool, wall } from './data';
 import { Depth, Lean, Paste, Plane, PointerProvider, Travel, useWide } from './motion';
 import Player from './Player';
 
@@ -44,7 +44,7 @@ function Nav({ theme, onToggleTheme }) {
       <a className="mark" href="#top">xeka.</a>
       <nav className="tags" aria-label="Sections">
         <a className="tag" href="#work">Work</a>
-        <a className="tag" href="#kit">Toolkit</a>
+        <a className="tag" href="#kit">How it's made</a>
         <a className="tag k" href="#contact">Get in touch</a>
         <button
           type="button"
@@ -157,20 +157,31 @@ function Band() {
   );
 }
 
-// A printed bill pasted on the wall. Billing order is the skill level.
-function Toolkit() {
-  const lineTravel = [[-14, 14], [22, -22], [-28, 28], [32, -32]];
+// A printed bill pasted on the wall: the tool as the headliner, the techniques as the acts.
+// Every technique plays the edit that shows it.
+function Craft({ onPlay }) {
+  const wide = useWide();
+  const lineTravel = [[18, -18], [-18, 18], [18, -18], [-18, 18]];
   return (
     <section className="kit" id="kit">
       <Paste className="sheet">
-        <Lean className="bill" rest={0.7}>
-          <h2>Toolkit</h2>
-          {toolkit.map((group, n) => (
-            <div className={`line l${n + 1}`} key={group.label}>
-              <small>{group.label}</small>
-              <Travel x={lineTravel[n]}>
-                {group.items.map((item, k) => (
-                  <React.Fragment key={item}>{k > 0 && <i>/</i>}{item}</React.Fragment>
+        <Lean className="bill craft" rest={0.7}>
+          <h2>How it's made</h2>
+          <Travel className="headliner" as="p" x={[-14, 14]}>{tool}</Travel>
+          {craft.map((group, n) => (
+            <div className={`line act ${group.label.toLowerCase().replace(' ', '-')}`} key={group.label}>
+              <h3>{group.label}</h3>
+              <Travel x={lineTravel[n]} when={wide}>
+                {group.items.map(([name, index]) => (
+                  <button
+                    type="button"
+                    key={name}
+                    onClick={() => onPlay(index)}
+                    aria-label={`${name}, play ${projects[index].short}`}
+                  >
+                    {name}
+                    <span><Play size={12} fill="currentColor" strokeWidth={0} aria-hidden="true" />{projects[index].short}</span>
+                  </button>
                 ))}
               </Travel>
             </div>
@@ -269,7 +280,7 @@ export default function App() {
         <Hero onPlay={setPlaying} />
         <Work onPlay={setPlaying} />
         <Band />
-        <Toolkit />
+        <Craft onPlay={setPlaying} />
         <Contact />
       </main>
       <Player index={playing} onClose={() => setPlaying(null)} />

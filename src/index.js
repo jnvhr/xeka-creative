@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/archivo/wdth.css'; // Archivo with its width axis, self-hosted
+import '@fontsource-variable/archivo/wdth-italic.css'; // its true italic, for the moving line on the How it's made bill
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';

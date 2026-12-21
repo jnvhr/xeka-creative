@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
-import { contact, projects } from './data';
+import { contact, craft, projects } from './data';
 
 test('shows the name, the offer and a way to get in touch', () => {
   render(<App />);
@@ -24,4 +24,16 @@ test('playing the latest local video edit renders the video player', () => {
   expect(video).toBeInTheDocument();
   expect(video).toHaveAttribute('src', '/videos/dont-be-dumb.mp4');
   expect(video).toHaveAttribute('poster', '/videos/dont-be-dumb.jpg');
+});
+
+test('every technique plays the edit that shows it', () => {
+  render(<App />);
+  craft.flatMap((group) => group.items).forEach(([name, index]) => {
+    const project = projects[index];
+    expect(project.software).toContain('After Effects');
+    fireEvent.click(screen.getByRole('button', { name: `${name}, play ${project.short}` }));
+    expect(document.querySelector('dialog.player strong')).toHaveTextContent(project.title);
+    // jsdom has no showModal, so the dialog counts as hidden there
+    fireEvent.click(screen.getByRole('button', { name: /close player/i, hidden: true }));
+  });
 });
